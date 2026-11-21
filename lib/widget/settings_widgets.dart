@@ -196,9 +196,11 @@ class ThemeSwitcherCard extends StatelessWidget {
           ),
         ListTile(
           title: const Text("Custom Color"),
+          enabled: !context.select<Preferences, bool>((a) => a.themeDynamic),
           trailing: DropdownButtonHideUnderline(
             child: DropdownButton<int>(
               value: context.select<Preferences, int>((a) => a.themeColor),
+              icon: SizedBox(),
               menuWidth: 80.0,
               elevation: 1,
               borderRadius: .circular(8.0),
@@ -217,11 +219,14 @@ class ThemeSwitcherCard extends StatelessWidget {
                     ),
                   )
                   .toList(),
-              onChanged: (value) {
-                if (value != null) {
-                  context.read<Preferences>().setThemeColor(Color(value));
-                }
-              },
+              onChanged:
+                  context.select<Preferences, bool>((a) => a.themeDynamic)
+                  ? null
+                  : (value) {
+                      if (value != null) {
+                        context.read<Preferences>().setThemeColor(Color(value));
+                      }
+                    },
             ),
           ),
         ),
