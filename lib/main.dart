@@ -223,7 +223,7 @@ class _HomeWidgetState extends State<HomeWidget> {
                             valueListenable: isExpanded,
                             builder: (context, value, child) {
                               return AnimatedSize(
-                                duration: Duration(milliseconds: 300),
+                                duration: const Duration(milliseconds: 300),
                                 curve: Curves.easeInOut,
                                 alignment: Alignment.centerLeft,
                                 child: SizedBox(
@@ -339,7 +339,7 @@ class _HomeWidgetState extends State<HomeWidget> {
         automaticallyImplyLeading: automaticallyImplyLeading,
       ),
       body: ListView(
-        physics: AlwaysScrollableScrollPhysics(),
+        physics: const AlwaysScrollableScrollPhysics(),
         children: [
           AnimatedSwitcher(
             duration: Durations.medium2,

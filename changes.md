@@ -1,3 +1,2 @@
-Updated design slightly
+Disable custom color if dynamic colors is enabled
 Updated packages
-Updated flutter version to 3.50.1
