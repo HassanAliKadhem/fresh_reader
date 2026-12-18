@@ -114,9 +114,7 @@ class _ArticleBottomButtonsState extends State<ArticleBottomButtons> {
                   builder: (context) {
                     return FormattingDialog();
                   },
-                ).then((_) {
-                  setState(() {});
-                });
+                );
               },
               icon: Icon(
                 (Platform.isIOS || Platform.isMacOS)
@@ -151,8 +149,8 @@ class ReadButton extends StatelessWidget {
           context.read<DataProvider>().setRead(articleID!, subID, !isRead);
         }
       },
-      icon: Icon(isRead ? Icons.circle_outlined : Icons.circle),
-      tooltip: "Read",
+      icon: Icon(isRead ? Icons.radio_button_off : Icons.radio_button_on),
+      tooltip: isRead ? "Unread" : "Read",
     );
   }
 }
@@ -364,6 +362,7 @@ class FormattingDialog extends StatelessWidget {
               ),
               contentPadding: EdgeInsetsDirectional.only(start: 16.0),
             ),
+            /*
             ListTile(
               leading: Icon(Icons.font_download),
               title: Text("Font"),
@@ -429,11 +428,17 @@ class FormattingDialog extends StatelessWidget {
                     ),
                   ),
             const SizedBox(height: 8.0),
+            */
             Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
               children:
                   [
+                        [
+                          Icon(Icons.font_download),
+                          Text("Font"),
+                          FontDropDown(),
+                        ],
                         [
                           Icon(
                             (Platform.isIOS || Platform.isMacOS)
@@ -526,6 +531,103 @@ class FormattingDialog extends StatelessWidget {
             const SizedBox(height: 8.0),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class FontDropDown extends StatelessWidget {
+  const FontDropDown({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    String selectedFont = context.select<Preferences, String>((a) => a.font);
+    if (Platform.isIOS || Platform.isMacOS) {
+      return CupertinoMenuAnchor(
+        menuChildren: context
+            .read<Preferences>()
+            .fonts
+            .map(
+              (elm) => CupertinoMenuItem(
+                child: Text(
+                  elm.replaceFirst(".", ""),
+                  style: TextStyle(fontFamily: elm),
+                ),
+                onPressed: () {
+                  context.read<Preferences>().setFontFamily(elm);
+                },
+              ),
+            )
+            .toList(),
+        builder: (context, controller, child) => CupertinoButton.filled(
+          foregroundColor: Colors.white,
+          child: Row(
+            mainAxisAlignment: .spaceBetween,
+            children: [
+              SizedBox(),
+              Text(
+                selectedFont.replaceFirst(".", ""),
+                style: TextStyle(fontFamily: selectedFont),
+              ),
+              Icon(Icons.arrow_drop_down),
+            ],
+          ),
+          onPressed: () => controller.open(),
+        ),
+      );
+    }
+    return Center(
+      child: DropdownMenu<String>(
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: Theme.of(context).colorScheme.primary,
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(8.0)),
+        ),
+        menuStyle: MenuStyle(
+          padding: const WidgetStatePropertyAll(.all(6.0)),
+          shape: WidgetStatePropertyAll(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadiusGeometry.circular(12.0),
+            ),
+          ),
+          elevation: const WidgetStatePropertyAll(4.0),
+        ),
+        textStyle: TextStyle(
+          fontFamily: selectedFont,
+          color: Theme.of(context).colorScheme.onPrimary,
+        ),
+        trailingIcon: Icon(
+          Icons.arrow_drop_down,
+          color: Theme.of(context).colorScheme.onPrimary,
+        ),
+        selectedTrailingIcon: Icon(
+          Icons.arrow_drop_down,
+          color: Theme.of(context).colorScheme.onPrimary,
+        ),
+        initialSelection: context.read<Preferences>().font,
+        dropdownMenuEntries: context
+            .read<Preferences>()
+            .fonts
+            .map(
+              (elm) => DropdownMenuEntry(
+                value: elm,
+                label: elm.replaceFirst(".", ""),
+                style: ButtonStyle(
+                  shape: WidgetStatePropertyAll(
+                    RoundedRectangleBorder(
+                      borderRadius: BorderRadiusGeometry.circular(8.0),
+                    ),
+                  ),
+                  textStyle: .all(TextStyle(fontFamily: elm)),
+                ),
+              ),
+            )
+            .toList(),
+        onSelected: (value) {
+          if (value != null) {
+            context.read<Preferences>().setFontFamily(value);
+          }
+        },
       ),
     );
   }

@@ -28,7 +28,7 @@ class Preferences extends ChangeNotifier {
   bool useWebView = false;
   bool showAll = false;
   bool showLastSync = false;
-  int themeIndex = 0;
+  int themeIndex = 2;
   bool themeDynamic = !Platform.isIOS; // default to false on ios
   int themeColor = 0xFF673AB7;
   Sorting sorting = .date;
@@ -67,11 +67,10 @@ class Preferences extends ChangeNotifier {
     if (readDuration != null && readDuration != -1) {
       // delete old image caches
       debugPrint("Clear cache older than $readDuration days.");
-      clearDiskCachedImages(duration: Duration(days: readDuration!)).then((
-        done,
-      ) {
-        debugPrint("Clear cache successful: $done");
-      });
+      clearDiskCachedImages(duration: Duration(days: readDuration!))
+          .then((done) {
+            debugPrint("Clear cache successful: $done");
+          });
     }
   }
 
