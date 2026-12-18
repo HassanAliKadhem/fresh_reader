@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -13,7 +16,15 @@ class WebViewButton extends StatelessWidget {
       onPressed: () {
         context.read<Preferences>().setUseWebView(!showWebView);
       },
-      icon: showWebView ? Icon(Icons.article_outlined) : Icon(Icons.public),
+      icon: Icon(
+        showWebView
+            ? ((Platform.isIOS || Platform.isMacOS)
+                  ? CupertinoIcons.doc_text
+                  : Icons.article_outlined)
+            : ((Platform.isIOS || Platform.isMacOS)
+                  ? CupertinoIcons.globe
+                  : Icons.public),
+      ),
       tooltip: showWebView ? "Article" : "Web",
     );
   }

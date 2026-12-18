@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:m3e_collection/m3e_collection.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -79,7 +78,7 @@ class _ArticleBottomButtonsState extends State<ArticleBottomButtons> {
               },
               icon: Icon(
                 (Platform.isIOS || Platform.isMacOS)
-                    ? CupertinoIcons.globe
+                    ? CupertinoIcons.compass
                     : Icons.open_in_browser,
               ),
               tooltip: "Browser",
@@ -96,11 +95,7 @@ class _ArticleBottomButtonsState extends State<ArticleBottomButtons> {
                       });
                     }
                   },
-                  icon: Icon(
-                    (Platform.isIOS || Platform.isMacOS)
-                        ? CupertinoIcons.share
-                        : Icons.share,
-                  ),
+                  icon: Icon(Icons.adaptive.share),
                   tooltip: "Share",
                 );
               },
@@ -362,76 +357,10 @@ class FormattingDialog extends StatelessWidget {
               ),
               contentPadding: EdgeInsetsDirectional.only(start: 16.0),
             ),
-            /*
-            ListTile(
-              leading: Icon(Icons.font_download),
-              title: Text("Font"),
-              dense: true,
-            ),
-            (Platform.isIOS || Platform.isMacOS)
-                ? CupertinoSlidingSegmentedControl(
-                    groupValue: context.select<Preferences, String>(
-                      (a) => a.font,
-                    ),
-                    thumbColor: Theme.of(context).colorScheme.onPrimary,
-                    onValueChanged: (value) {
-                      if (value != null) {
-                        context.read<Preferences>().setFontFamily(value);
-                      }
-                    },
-                    children: context.read<Preferences>().fonts.asMap().map(
-                      (i, font) => MapEntry(
-                        font,
-                        Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Text(
-                            font.replaceFirst(".", ""),
-                            style: TextStyle(fontFamily: font),
-                          ),
-                        ),
-                      ),
-                    ),
-                    proportionalWidth: true,
-                  )
-                : Center(
-                    child: SizedBox(
-                      height: 46.0,
-                      child: ButtonGroupM3E(
-                        selectedIndex: context.select<Preferences, int>(
-                          (a) => a.fonts.indexOf(a.font),
-                        ),
-                        overflow: .scroll,
-                        type: .connected,
-                        actions: context
-                            .read<Preferences>()
-                            .fonts
-                            .map(
-                              (font) => ButtonGroupM3EAction(
-                                label: Text(
-                                  font.replaceFirst(".", ""),
-                                  style: TextStyle(fontFamily: font),
-                                ),
-                                onPressed: () => context
-                                    .read<Preferences>()
-                                    .setFontFamily(font),
-                                style:
-                                    context.select<Preferences, String>(
-                                          (a) => a.font,
-                                        ) ==
-                                        font
-                                    ? .filled
-                                    : .tonal,
-                              ),
-                            )
-                            .toList(),
-                      ),
-                    ),
-                  ),
-            const SizedBox(height: 8.0),
-            */
             Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 4.0,
               children:
                   [
                         [
@@ -578,10 +507,12 @@ class FontDropDown extends StatelessWidget {
     }
     return Center(
       child: DropdownMenu<String>(
+        width: 250.0,
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
           fillColor: Theme.of(context).colorScheme.primary,
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(8.0)),
+          suffixIconColor: Theme.of(context).colorScheme.onPrimary,
         ),
         menuStyle: MenuStyle(
           padding: const WidgetStatePropertyAll(.all(6.0)),
@@ -594,14 +525,6 @@ class FontDropDown extends StatelessWidget {
         ),
         textStyle: TextStyle(
           fontFamily: selectedFont,
-          color: Theme.of(context).colorScheme.onPrimary,
-        ),
-        trailingIcon: Icon(
-          Icons.arrow_drop_down,
-          color: Theme.of(context).colorScheme.onPrimary,
-        ),
-        selectedTrailingIcon: Icon(
-          Icons.arrow_drop_down,
           color: Theme.of(context).colorScheme.onPrimary,
         ),
         initialSelection: context.read<Preferences>().font,
